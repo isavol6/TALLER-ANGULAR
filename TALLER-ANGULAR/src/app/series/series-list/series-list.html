@@ -1,0 +1,21 @@
+<table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Channel</th>
+        <th>Seasons</th>
+      </tr>
+    </thead>
+  
+    <tbody>
+      <tr *ngFor="let s of series">
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.channel }}</td>
+        <td>{{ s.seasons }}</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
