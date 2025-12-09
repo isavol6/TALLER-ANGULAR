@@ -1,21 +1,67 @@
-<table class="table table-striped">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Name</th>
-        <th>Channel</th>
-        <th>Seasons</th>
-      </tr>
-    </thead>
+<div class="container">
+    <div style="background-color: #17a2b8; color: white; padding: 10px; margin-bottom: 20px;">
+      TV Series
+    </div>
   
-    <tbody>
-      <tr *ngFor="let s of series">
-        <td>{{ s.id }}</td>
-        <td>{{ s.name }}</td>
-        <td>{{ s.channel }}</td>
-        <td>{{ s.seasons }}</td>
-      </tr>
-    </tbody>
-  </table>
+    <div class="row">
   
+      <div class="col-8">
+  
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Channel</th>
+              <th>Seasons</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr *ngFor="let s of series" (click)="selectedSerie = s" style="cursor: pointer;">
+              <td>{{ s.id }}</td>
+  
+              <td>
+                <a [href]="s.webpage" target="_blank">
+                  {{ s.name }}
+                </a>
+              </td>
+  
+              <td>{{ s.channel }}</td>
+              <td>{{ s.seasons }}</td>
+            </tr>
+
+          </tbody>
+        </table>
+  
+        <p style="font-weight: bold;">
+            Average seasons: {{ averageSeasons }}
+          </p>
+
+      </div>
+  
+      <div class="col-4" *ngIf="selectedSerie">
+  
+        <div style="border: 1px solid #ccc; padding: 10px;">
+  
+          <img
+            [src]="selectedSerie.poster"
+            [alt]="selectedSerie.name"
+            style="width: 100%; margin-bottom: 10px;"
+          />
+  
+          <h5 style="font-weight: bold;">
+            {{ selectedSerie.name }}
+          </h5>
+  
+          <p>
+            {{ selectedSerie.description }}
+          </p>
+  
+        </div>
+      </div>
+      
+  
+    </div>
+  </div>
   
